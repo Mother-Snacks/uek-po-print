@@ -38,7 +38,7 @@ function w(x){if(x===0)return"Zero";var s="",u=[[1e6,"Million"],[1e3,"Thousand"]
 var o=Math.floor(n),ba=Math.round((n-o)*1000);return"OMR "+w(o)+(ba?" and "+w(ba)+" Baizas":"")+" Only"}
 function dec(h){try{return JSON.parse(decodeURIComponent(h))}catch(x){}try{var b=atob(h.replace(/-/g,"+").replace(/_/g,"/"));return JSON.parse(decodeURIComponent(escape(b)))}catch(x){return null}}
 var d=dec(location.hash.slice(1))||{sup:{},buyer:{},lines:[],notes:[]};
-d.sup=d.sup||{};d.buyer=d.buyer||{};d.lines=d.lines||[];d.notes=d.notes||[];
+if(typeof d.notes=="string")d.notes=d.notes.split("\n").filter(Boolean);d.sup=d.sup||{};d.buyer=d.buyer||{};d.lines=d.lines||[];d.notes=d.notes||[];
 var rows="",N=Math.max(17,d.lines.length);
 for(var i=0;i<N;i++){var l=d.lines[i];rows+="<tr>"+(l?"<td class=c>"+e(l.no)+"</td><td>"+e(l.desc)+"</td><td class=c>"+e(l.qty)+" "+e(l.uom)+"</td><td class=r>"+money(l.rate)+"</td><td class=r>"+money(l.tot)+"</td>":"<td>&nbsp;</td><td></td><td></td><td></td><td></td>")+"</tr>"}
 var S=d.sup,B=d.buyer,sub=d.sub||0,vat=d.vat||0,tot=d.total||0;
@@ -56,6 +56,6 @@ document.getElementById("pg").innerHTML=
 '<tr><td colspan=3 class=nb></td><td class="r"><b>Vat @ 5%</b></td><td class=r>'+money(vat)+'</td></tr><tr><td colspan=3 class=nb></td><td class="r"><b>Total</b></td><td class=r><b>'+money(tot)+'</b></td></tr></table>'+
 '<div style="padding:3px 6px;border-top:1px solid #000;font-weight:700">PO Value in Words : '+words(tot)+'</div>'+
 '<table class=nb style="border-top:1px solid #000">'+[["ORDER INSTRUCTIONS:",d.instr],["DELIVERY DATE:",d.delDate],["DELIVERY ADDRESS:",d.delAddr],["INVOICING INSTRUCTIONS:","SUPPLIER to submit invoice in duplicate directly by mail to UEK Finance Department , E-mail : AP@uektech.com"],["OTHER INFO:",d.other],["PAYMENT TERMS:",d.pay]].map(function(x){return"<tr><td class=lab style='width:24%;padding:3px 6px'>"+x[0]+"</td><td>"+e(x[1])+"</td></tr>"}).join("")+
-'<tr><td class=lab style="vertical-align:top;padding:3px 6px">Note:</td><td style="height:12mm;vertical-align:top">'+d.notes.map(function(n,i){return(i+1)+". "+e(n)}).join("<br>")+'</td></tr><tr><td class=lab style="padding:3px 6px">Certificate:</td><td>'+e(d.cert)+'</td></tr></table>'+
+'<tr><td class=lab style="vertical-align:top;padding:3px 6px">Note:</td><td style="height:12mm;vertical-align:top">'+d.notes.map(function(n,i){if(n&&typeof n=="object")n=n.Value||n.Result||"";return(i+1)+". "+e(n)}).join("<br>")+'</td></tr><tr><td class=lab style="padding:3px 6px">Certificate:</td><td>'+e(d.cert)+'</td></tr></table>'+
 '<div class=ft><span>Doc. No.: QMS-F-42</span><span>Rev. 00</span><span>Rev. Date: 01-10-2025</span></div>';
 </script></body></html>
