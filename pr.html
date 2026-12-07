@@ -47,9 +47,8 @@ document.getElementById("pg").innerHTML=
 '<div style="padding:5px 6px;border-bottom:1px solid #000">'+cb("New Manufacturing")+cb("Repairs")+cb("Stock")+'</div>'+
 '<div class=sec>ITEM DETAILS</div>'+
 '<table class=items><tr><th style="width:7%">S.No.</th><th style="width:16%">Part Number</th><th>Description</th><th style="width:8%">Unit</th><th style="width:9%">QTY</th><th style="width:17%">Expected Delivery Date</th></tr>'+rows+'</table>'+
-'<table style="border-top:1px solid #000"><tr><th style="width:12%"></th><th>Name</th><th>Sign</th><th>Date</th></tr>'+
-'<tr><td class=lab style="width:12%">Reviewed by</td><td style="height:11mm">'+e(d.revBy)+'</td><td></td><td>'+e(d.revOn)+'</td></tr>'+
-'<tr><td class=lab>Approved by</td><td style="height:11mm">'+e(d.apprBy)+'</td><td></td><td>'+e(d.apprOn)+'</td></tr></table>'+
+'<table style="border-top:1px solid #000"><tr><td class=lab style="width:22%">Confirmed by</td><td style="height:11mm">'+e(d.confBy)+(d.confOn?' &nbsp;&nbsp;|&nbsp;&nbsp; '+e(d.confOn):'')+'</td></tr>'+
+'<tr><td class=lab>Approved by</td><td style="height:11mm">'+(d.apprBy?e(d.apprBy)+(d.apprOn?' &nbsp;&nbsp;|&nbsp;&nbsp; '+e(d.apprOn):''):'<span style="color:#777">Pending approval</span>')+'</td></tr></table>'+
 '<div style="border-top:1px solid #000;padding:4px 6px;height:20mm"><b>Comments / Remarks:</b> '+e(d.remarks)+'</div>'+
 '<div class=ft><span>Doc. No.: QMS-F-43</span><span>Rev. 00</span><span>Rev. Date: 01-10-2025</span></div>';
 </script></body></html>
