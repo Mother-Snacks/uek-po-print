@@ -46,7 +46,7 @@ for(var i=0;i<N;i++){var l=d.lines[i];rows+="<tr>"+(l?"<td class=c>"+e(l.no)+"</
 var CUR=d.cur||"OMR";var S=d.sup,B=d.buyer,sub=d.sub||0,vat=d.vat||0,tot=d.total||0;
 function kv(a){return a.map(function(x){return"<tr><td class=lab>"+x[0]+"</td><td>"+(x[2]?x[2]:e(x[1]))+"</td></tr>"}).join("")}
 document.title="PO "+(d.no||"");
-document.getElementById("pg").innerHTML=(d.wm?'<div class="wm"><span>UNAPPROVED</span></div>':"")+
+document.getElementById("pg").innerHTML=((d.wmt||d.wm)?'<div class="wm"><span>'+(d.wmt?String(d.wmt).replace(/[<>&]/g,""):"UNAPPROVED")+'</span></div>':"")+
 '<div class=hd><img src="'+LOGO+'"><div class=co><b>UNITED ENGINEERING KERUI TECHNOLOGY LLC</b><br>Road No.:8 &amp; 8A, PLOT No.: 292, Nizwa ,Al Dakhiliyah<br>CR NO : 1612596<br>website :</div></div>'+
 '<div class=t>PURCHASE ORDER<i>Page No. 1 / 1</i></div>'+
 '<table class=nb><tr><td style="width:50%;padding:0"><table class=grid><tr><td class=lab>Purchase Order No.</td><td style="border:1px solid #000"><b>'+e(d.no)+'</b></td></tr><tr><td class=lab>Purchase Order Date</td><td style="border:1px solid #000">'+e(d.date)+'</td></tr><tr><td class=lab>Revision No / Date</td><td style="border:1px solid #000">'+e(d.rev||"00")+' &nbsp;|&nbsp; '+e(d.revDate||d.date)+'</td></tr></table></td><td style="font-size:7.5pt;padding:6px">This purchase order number must appear on all invoices, packages, packing lists, bills of lading, correspondences, etc.</td></tr></table>'+
