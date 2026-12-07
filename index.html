@@ -7,7 +7,9 @@ body{margin:0;background:#e9e7ea;font:8.5pt Arial,Helvetica,sans-serif;color:#00
 .bar{position:sticky;top:0;background:#742774;color:#fff;padding:8px 16px;display:flex;gap:12px;align-items:center}
 .bar button{background:#fff;color:#742774;border:0;border-radius:6px;padding:7px 14px;font-weight:700;cursor:pointer}
 .bar span{font-size:12px;opacity:.9}
-.pg{width:194mm;margin:14px auto;background:#fff;border:1.6px solid #000;padding:0}
+.pg{width:194mm;margin:14px auto;background:#fff;border:1.6px solid #000;padding:0;position:relative;isolation:isolate}
+.wm{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;z-index:-1;pointer-events:none;overflow:hidden}
+.wm span{transform:rotate(-38deg);font:900 84pt Arial,Helvetica,sans-serif;letter-spacing:6px;color:#dedede;white-space:nowrap}
 table{border-collapse:collapse;width:100%}
 td,th{border:1px solid #000;padding:2px 4px;vertical-align:middle}
 .nb td,.nb th,td.nb{border:0}
@@ -44,7 +46,7 @@ for(var i=0;i<N;i++){var l=d.lines[i];rows+="<tr>"+(l?"<td class=c>"+e(l.no)+"</
 var CUR=d.cur||"OMR";var S=d.sup,B=d.buyer,sub=d.sub||0,vat=d.vat||0,tot=d.total||0;
 function kv(a){return a.map(function(x){return"<tr><td class=lab>"+x[0]+"</td><td>"+e(x[1])+"</td></tr>"}).join("")}
 document.title="PO "+(d.no||"");
-document.getElementById("pg").innerHTML=
+document.getElementById("pg").innerHTML=(d.wm?'<div class="wm"><span>UNAPPROVED</span></div>':"")+
 '<div class=hd><img src="'+LOGO+'"><div class=co><b>UNITED ENGINEERING KERUI TECHNOLOGY LLC</b><br>Road No.:8 &amp; 8A, PLOT No.: 292, Nizwa ,Al Dakhiliyah<br>CR NO : 1612596<br>website :</div></div>'+
 '<div class=t>PURCHASE ORDER<i>Page No. 1 / 1</i></div>'+
 '<table class=nb><tr><td style="width:50%;padding:0"><table class=grid><tr><td class=lab>Purchase Order No.</td><td style="border:1px solid #000"><b>'+e(d.no)+'</b></td></tr><tr><td class=lab>Purchase Order Date</td><td style="border:1px solid #000">'+e(d.date)+'</td></tr><tr><td class=lab>Revision No / Date</td><td style="border:1px solid #000">'+e(d.rev||"00")+' &nbsp;|&nbsp; '+e(d.revDate||d.date)+'</td></tr></table></td><td style="font-size:7.5pt;padding:6px">This purchase order number must appear on all invoices, packages, packing lists, bills of lading, correspondences, etc.</td></tr></table>'+
